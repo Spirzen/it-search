@@ -1,0 +1,54 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import {sitePath} from '@/lib/site.js';
+
+const initialQuery = Astro.url.searchParams.get('q') ?? '';
+---
+
+<BaseLayout title="Поиск — Вселенная IT">
+  <section class="search-hero">
+    <h1>Поиск по экосистеме</h1>
+    <p>Статьи энциклопедии, примеры кода, play-демо, глоссарий, лаборатория и инструменты — в одном месте.</p>
+  </section>
+
+  <div class="search-panel" data-universe-search data-base-url={sitePath('')}>
+    <form class="search-form" data-search-form role="search">
+      <div class="search-input-wrap">
+        <span class="search-input-icon" aria-hidden="true">⌕</span>
+        <input
+          class="search-input"
+          data-search-input
+          type="search"
+          name="q"
+          value={initialQuery}
+          placeholder="DNS, Python, RAG, git…"
+          autocomplete="off"
+          spellcheck="false"
+          autofocus
+          aria-label="Поисковый запрос"
+        />
+      </div>
+    </form>
+
+    <div class="search-filters" data-search-filters aria-label="Фильтр по источнику"></div>
+
+    <div class="search-meta">
+      <span data-search-count>В индексе: …</span>
+      <span class="search-status" data-search-status data-state="loading">Загрузка индекса…</span>
+    </div>
+
+    <p class="search-empty" data-search-empty hidden>Начните вводить запрос — минимум 2 символа.</p>
+    <ul class="search-results" data-search-results aria-live="polite"></ul>
+  </div>
+
+  <aside class="search-hints">
+    <p>
+      Подсказки: нажмите <kbd>/</kbd> для фокуса в строке поиска. Ссылка с запросом:
+      <code>?q=ваш+запрос</code>. Индекс пересобирается при деплое из соседних репозиториев ITUniverse.
+    </p>
+  </aside>
+
+  <script>
+    import '../scripts/search-app.js';
+  </script>
+</BaseLayout>

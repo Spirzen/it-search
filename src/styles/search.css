@@ -1,0 +1,201 @@
+.search-hero {
+  text-align: center;
+  padding: 1rem 0 1.5rem;
+}
+
+.search-hero h1 {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.75rem, 4vw, 2.35rem);
+  letter-spacing: -0.02em;
+}
+
+.search-hero p {
+  margin: 0;
+  color: var(--itu-text-muted);
+  max-width: 36rem;
+  margin-inline: auto;
+}
+
+.search-panel {
+  background: var(--itu-bg-elevated);
+  border: 1px solid var(--itu-border);
+  border-radius: var(--itu-radius);
+  box-shadow: var(--itu-shadow);
+  padding: 1rem;
+}
+
+.search-form {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.search-input-wrap {
+  position: relative;
+  flex: 1;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.85rem 1rem 0.85rem 2.65rem;
+  border: 1px solid var(--itu-border);
+  border-radius: var(--itu-radius-sm);
+  background: var(--itu-bg);
+  color: var(--itu-text);
+  font-size: 1rem;
+}
+
+.search-input:focus {
+  outline: 2px solid var(--itu-accent);
+  outline-offset: 1px;
+}
+
+.search-input-icon {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--itu-text-muted);
+  pointer-events: none;
+}
+
+.search-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+}
+
+.search-filter {
+  border: 1px solid var(--itu-border);
+  background: var(--itu-bg);
+  color: var(--itu-text-muted);
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.search-filter.is-active {
+  border-color: var(--filter-accent, var(--itu-accent));
+  background: color-mix(in srgb, var(--filter-accent, var(--itu-accent)) 16%, transparent);
+  color: var(--itu-text);
+  font-weight: 600;
+}
+
+.search-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.85rem 0 0;
+  font-size: 0.88rem;
+  color: var(--itu-text-muted);
+}
+
+.search-status[data-state='loading'] {
+  color: var(--itu-accent);
+}
+
+.search-status[data-state='error'] {
+  color: #dc2626;
+}
+
+.search-results {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.search-result {
+  border: 1px solid var(--itu-border);
+  border-radius: var(--itu-radius-sm);
+  background: var(--itu-bg-elevated);
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.search-result:hover,
+.search-result:focus-within {
+  border-color: var(--result-accent, var(--itu-accent));
+  transform: translateY(-1px);
+}
+
+.search-result a {
+  display: block;
+  padding: 0.85rem 1rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.search-result__head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.search-result__title {
+  margin: 0;
+  font-size: 1.02rem;
+  color: var(--itu-text);
+}
+
+.search-result__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  background: color-mix(in srgb, var(--result-accent, var(--itu-accent)) 18%, transparent);
+  color: var(--result-accent, var(--itu-accent));
+}
+
+.search-result__desc {
+  margin: 0.35rem 0 0;
+  color: var(--itu-text-muted);
+  font-size: 0.92rem;
+}
+
+.search-result__meta {
+  margin: 0.35rem 0 0;
+  font-size: 0.8rem;
+  color: var(--itu-text-muted);
+}
+
+.search-empty {
+  margin: 1.5rem 0 0;
+  padding: 1.25rem;
+  text-align: center;
+  border: 1px dashed var(--itu-border);
+  border-radius: var(--itu-radius-sm);
+  color: var(--itu-text-muted);
+}
+
+.search-hints {
+  margin-top: 1.5rem;
+  padding: 1rem 1.1rem;
+  border-radius: var(--itu-radius-sm);
+  background: var(--itu-bg-subtle);
+  color: var(--itu-text-muted);
+  font-size: 0.9rem;
+}
+
+.search-hints kbd {
+  font-family: var(--itu-font-mono);
+  font-size: 0.82em;
+  padding: 0.1em 0.35em;
+  border: 1px solid var(--itu-border);
+  border-radius: 4px;
+  background: var(--itu-bg-elevated);
+}
+
+@media (max-width: 640px) {
+  .search-form {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,95 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout it-search
+        uses: actions/checkout@v4
+        with:
+          path: it-search
+
+      - name: Checkout it-knowledge-base
+        uses: actions/checkout@v4
+        with:
+          repository: Spirzen/it-knowledge-base
+          path: it-knowledge-base
+
+      - name: Checkout it-code-examples
+        uses: actions/checkout@v4
+        with:
+          repository: Spirzen/it-code-examples
+          path: it-code-examples
+
+      - name: Checkout it-play
+        uses: actions/checkout@v4
+        with:
+          repository: Spirzen/it-play
+          path: it-play
+
+      - name: Checkout it-terms
+        uses: actions/checkout@v4
+        with:
+          repository: Spirzen/it-terms
+          path: it-terms
+
+      - name: Checkout it-lab
+        uses: actions/checkout@v4
+        with:
+          repository: Spirzen/it-lab
+          path: it-lab
+
+      - name: Checkout it-tools
+        uses: actions/checkout@v4
+        with:
+          repository: Spirzen/it-tools
+          path: it-tools
+
+      - name: Build KB search index
+        working-directory: it-knowledge-base
+        run: |
+          npm ci
+          npm run docs:search-index
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: it-search/package-lock.json
+
+      - name: Build search portal
+        working-directory: it-search
+        run: |
+          npm ci
+          npm run build
+        env:
+          UNIVERSE_ROOT: ${{ github.workspace }}
+          IT_SEARCH_SITE: https://search.spirzen.ru
+          IT_SEARCH_BASE: /
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: it-search/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: https://search.spirzen.ru/
+    steps:
+      - uses: actions/deploy-pages@v4
