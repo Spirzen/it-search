@@ -1,29 +1,30 @@
 {
-  "name": "it-search",
-  "version": "0.1.0",
-  "description": "Поиск по экосистеме «Вселенная IT» — search.spirzen.ru",
-  "license": "MIT",
-  "type": "module",
-  "author": "Тагиров Тимур Владиславович",
-  "homepage": "https://search.spirzen.ru",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/Spirzen/it-search.git"
-  },
-  "scripts": {
-    "dev": "node scripts/build-universe-index.mjs && astro dev --port 4335",
-    "build": "node scripts/build-universe-index.mjs && astro build",
-    "preview": "astro preview --port 4335",
-    "search:index": "node scripts/build-universe-index.mjs"
-  },
-  "dependencies": {
-    "astro": "^5.10.0",
-    "gray-matter": "^4.0.3"
-  },
-  "devDependencies": {
-    "typescript": "^5.9.3"
-  },
-  "engines": {
-    "node": ">=20.0.0"
-  }
+    "name":  "it-search",
+    "version":  "0.1.0",
+    "description":  "Поиск по экосистеме «Вселенная IT» — search.spirzen.ru",
+    "license":  "MIT",
+    "type":  "module",
+    "author":  "Тагиров Тимур Владиславович",
+    "homepage":  "https://search.spirzen.ru",
+    "repository":  {
+                       "type":  "git",
+                       "url":  "https://github.com/Spirzen/it-search.git"
+                   },
+    "scripts":  {
+                    "dev":  "node scripts/build-universe-index.mjs \u0026\u0026 astro dev --port 4335",
+                    "build":  "node scripts/build-universe-index.mjs \u0026\u0026 astro build",
+                    "preview":  "astro preview --port 4335",
+                    "search:index":  "node scripts/build-universe-index.mjs"
+                },
+    "dependencies":  {
+                         "astro":  "^5.10.0",
+                         "gray-matter":  "^4.0.3",
+                         "@astrojs/sitemap":  "^3.4.1"
+                     },
+    "devDependencies":  {
+                            "typescript":  "^5.9.3"
+                        },
+    "engines":  {
+                    "node":  "\u003e=20.0.0"
+                }
 }

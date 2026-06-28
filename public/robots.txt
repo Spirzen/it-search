@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://search.spirzen.ru/sitemap-index.xml

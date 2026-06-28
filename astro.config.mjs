@@ -1,6 +1,7 @@
 import {defineConfig} from 'astro/config';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import ituSitemap from './src/integrations/sitemap.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -13,6 +14,7 @@ export default defineConfig({
   base,
   output: 'static',
   trailingSlash: 'never',
+  integrations: [ituSitemap({ excludeRoot: false })],
   vite: {
     resolve: {
       alias: {
