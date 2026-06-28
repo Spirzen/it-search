@@ -92,4 +92,5 @@ export const SOURCE_ACCENTS = {
   terms: '#a78bfa',
   lab: '#34d399',
   tools: '#a3e635',
+  games: '#f472b6',
 };

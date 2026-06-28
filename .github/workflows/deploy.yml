@@ -59,6 +59,12 @@ jobs:
           repository: Spirzen/it-tools
           path: it-tools
 
+      - name: Checkout it-games
+        uses: actions/checkout@v4
+        with:
+          repository: Spirzen/it-games
+          path: it-games
+
       - name: Build KB search index
         working-directory: it-knowledge-base
         run: |

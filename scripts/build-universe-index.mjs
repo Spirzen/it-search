@@ -1,5 +1,6 @@
 /**
  * Собирает universe-search-index.json из соседних репозиториев ITUniverse.
+ * При отсутствии соседних репо использует закоммиченный снимок data/bundled/.
  * Запуск: npm run search:index
  */
 import fs from 'node:fs';
@@ -9,6 +10,8 @@ import {collectKbEntries} from './collectors/kb.mjs';
 import {collectCodeEntries} from './collectors/code.mjs';
 import {collectPlayEntries} from './collectors/play.mjs';
 import {collectPortalEntries} from './collectors/portal.mjs';
+import {collectGamesEntries} from './collectors/games.mjs';
+import {BUNDLED_INDEX_FILE, loadBundledEntries, mergeSearchEntries} from './lib/bundled.mjs';
 import {SOURCE_LABELS} from './lib/normalize.mjs';
 import {resolveUniverseRoot} from './lib/paths.mjs';
 
@@ -27,15 +30,41 @@ function countBySource(entries) {
 
 function main() {
   const warnings = [];
-  const collectors = [collectKbEntries, collectCodeEntries, collectPlayEntries, collectPortalEntries];
+  const collectors = [
+    collectKbEntries,
+    collectCodeEntries,
+    collectPlayEntries,
+    collectPortalEntries,
+    collectGamesEntries,
+  ];
 
   /** @type {import('./lib/normalize.mjs').UniverseSearchEntry[]} */
-  let entries = [];
+  let liveEntries = [];
 
   for (const collect of collectors) {
     const result = collect();
-    entries = entries.concat(result.entries);
+    liveEntries = liveEntries.concat(result.entries);
     warnings.push(...result.warnings);
+  }
+
+  const bundledEntries = loadBundledEntries();
+  let entries = liveEntries;
+  let indexMode = 'live';
+
+  if (bundledEntries?.length) {
+    if (liveEntries.length === 0) {
+      entries = bundledEntries;
+      indexMode = 'bundled';
+      console.log(`universe-search-index: using bundled snapshot (${bundledEntries.length} entries)`);
+    } else if (warnings.some((warning) => warning.includes('not found'))) {
+      entries = mergeSearchEntries(liveEntries, bundledEntries);
+      indexMode = 'merged';
+      console.log(
+        `universe-search-index: merged live (${liveEntries.length}) + bundled (${bundledEntries.length}) → ${entries.length}`,
+      );
+    }
+  } else if (liveEntries.length === 0) {
+    warnings.push(`missing bundled snapshot at ${path.relative(root, BUNDLED_INDEX_FILE)}`);
   }
 
   entries.sort((a, b) => a.t.localeCompare(b.t, 'ru'));
@@ -43,6 +72,7 @@ function main() {
   const payload = {
     v: 1,
     generatedAt: new Date().toISOString(),
+    indexMode,
     universeRoot: resolveUniverseRoot(),
     count: entries.length,
     sources: Object.fromEntries(
@@ -55,9 +85,15 @@ function main() {
   fs.mkdirSync(path.dirname(outFile), {recursive: true});
   fs.writeFileSync(outFile, `${JSON.stringify(payload)}\n`, 'utf8');
 
+  if (indexMode === 'live' && liveEntries.length > 0) {
+    fs.mkdirSync(path.dirname(BUNDLED_INDEX_FILE), {recursive: true});
+    fs.writeFileSync(BUNDLED_INDEX_FILE, `${JSON.stringify(payload)}\n`, 'utf8');
+    console.log(`universe-search-index: updated bundled snapshot → ${path.relative(root, BUNDLED_INDEX_FILE)}`);
+  }
+
   const bytes = fs.statSync(outFile).size;
   console.log(
-    `universe-search-index: ${entries.length} entries → ${path.relative(root, outFile)} (${(bytes / 1024).toFixed(1)} KiB)`,
+    `universe-search-index: ${entries.length} entries (${indexMode}) → ${path.relative(root, outFile)} (${(bytes / 1024).toFixed(1)} KiB)`,
   );
 
   for (const [src, count] of Object.entries(payload.stats)) {

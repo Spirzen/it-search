@@ -14,7 +14,8 @@
                     "dev":  "node scripts/build-universe-index.mjs \u0026\u0026 astro dev --port 4335",
                     "build":  "node scripts/build-universe-index.mjs \u0026\u0026 astro build",
                     "preview":  "astro preview --port 4335",
-                    "search:index":  "node scripts/build-universe-index.mjs"
+                    "search:index":  "node scripts/build-universe-index.mjs",
+                    "search:rebundle":  "node scripts/build-universe-index.mjs"
                 },
     "dependencies":  {
                          "astro":  "^5.10.0",

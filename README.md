@@ -14,8 +14,11 @@
 | `terms` | it-terms | `content/glossary/**/*.md` |
 | `lab` | it-lab | `content/lab/**/*.md` |
 | `tools` | it-tools | `content/tools/**/*.md` |
+| `games` | it-games | `content/games/**/*.md` |
 
-Результат: `public/universe-search-index.json` (в git не коммитится, генерируется при сборке).
+Результат сборки: `public/universe-search-index.json` (генерируется, в git не коммитится).
+
+**Снимок для автономного деплоя:** `data/bundled/universe-search-index.json` — закоммиченный индекс (~5.5 MiB). Если соседние репозитории недоступны, сборка подставляет этот файл. При полной локальной сборке снимок обновляется автоматически.
 
 ## Локальная разработка
 
@@ -30,6 +33,7 @@ ITUniverse/
   it-terms/
   it-lab/
   it-tools/
+  it-games/
 ```
 
 ```bash
@@ -43,6 +47,8 @@ npm run dev
 # → http://localhost:4335
 ```
 
+Без соседних репозиториев `npm run dev` тоже работает — подставится bundled-снимок.
+
 Переменные:
 
 | Переменная | Назначение |
@@ -54,18 +60,28 @@ npm run dev
 ## Скрипты
 
 ```bash
-npm run search:index   # только universe-search-index.json
-npm run build          # index + astro build → dist/
-npm run preview        # локальный просмотр dist/
+npm run search:index    # universe-search-index.json (+ обновление bundled при полной сборке)
+npm run search:rebundle # то же — пересобрать снимок из всех соседних репо
+npm run build           # index + astro build → dist/
+npm run preview         # локальный просмотр dist/
+```
+
+Обновить закоммиченный снимок после изменений в экосистеме:
+
+```bash
+# из ITUniverse/ с полным набором репозиториев
+cd it-knowledge-base && npm run docs:search-index && cd ../it-search
+npm run search:rebundle
+git add data/bundled/universe-search-index.json
 ```
 
 ## Деплой
 
 GitHub Actions (`.github/workflows/deploy.yml`):
 
-1. Checkout `it-search` и все source-репозитории в один workspace
-2. `npm run docs:search-index` в it-knowledge-base
-3. `npm run build` в it-search с `UNIVERSE_ROOT=$GITHUB_WORKSPACE`
+1. Checkout `it-search` (достаточно bundled-снимка) **или** все source-репозитории для свежего индекса
+2. При полном checkout: `npm run docs:search-index` в it-knowledge-base
+3. `npm run build` в it-search
 4. GitHub Pages → **search.spirzen.ru** (`public/CNAME`)
 
 ## URL-параметры
@@ -74,6 +90,6 @@ GitHub Actions (`.github/workflows/deploy.yml`):
 
 ## Дальнейшие шаги
 
-- Публикация `/.well-known/search-chunk.json` из каждого репо (сборка без checkout всех репозиториев)
+- Синонимы в поле `k` (WoW → Warcraft)
 - Ссылка «Искать везде» в navbar spirzen.ru / code / play
 - Подключение itu-mobile-app к `universe-search-index.json`

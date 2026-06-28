@@ -1,4 +1,4 @@
-/** @typedef {'kb' | 'code' | 'play' | 'terms' | 'lab' | 'tools'} SearchSource */
+/** @typedef {'kb' | 'code' | 'play' | 'terms' | 'lab' | 'tools' | 'games'} SearchSource */
 
 /**
  * @typedef {Object} UniverseSearchEntry
@@ -21,6 +21,7 @@ export const SOURCE_LABELS = {
   terms: 'Глоссарий',
   lab: 'Лаборатория',
   tools: 'Инструменты',
+  games: 'Игры',
 };
 
 export function truncate(text, max) {

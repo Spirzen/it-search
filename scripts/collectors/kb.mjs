@@ -1,7 +1,9 @@
 import fs from 'node:fs';
 import {repoExists, repoPath, readJsonFile} from '../lib/paths.mjs';
+import {resolvePortalUrl} from '../lib/normalize.mjs';
 
 const KB_INDEX = 'static/doc-search-index.json';
+const SPIRZEN_BASE = 'https://spirzen.ru';
 
 /**
  * @param {import('../lib/normalize.mjs').UniverseSearchEntry[]} entries
@@ -30,11 +32,12 @@ export function collectKbEntries() {
     if (!doc?.u || !doc?.t) {
       continue;
     }
+    const href = typeof doc.u === 'string' && doc.u.startsWith('http') ? doc.u : resolvePortalUrl(SPIRZEN_BASE, doc.u);
     entries.push({
       id: `kb:${doc.u}`,
       src: 'kb',
       type: 'article',
-      u: doc.u,
+      u: href,
       t: doc.t,
       d: doc.d ?? '',
       s: doc.s ?? '',

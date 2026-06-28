@@ -8,7 +8,7 @@ const initialQuery = Astro.url.searchParams.get('q') ?? '';
 <BaseLayout title="Поиск — Вселенная IT">
   <section class="search-hero">
     <h1>Поиск по экосистеме</h1>
-    <p>Статьи энциклопедии, примеры кода, play-демо, глоссарий, лаборатория и инструменты — в одном месте.</p>
+    <p>Статьи энциклопедии, примеры кода, play-демо, глоссарий, лаборатория, инструменты и игры — в одном месте.</p>
   </section>
 
   <div class="search-panel" data-universe-search data-base-url={sitePath('')}>
@@ -44,7 +44,7 @@ const initialQuery = Astro.url.searchParams.get('q') ?? '';
   <aside class="search-hints">
     <p>
       Подсказки: нажмите <kbd>/</kbd> для фокуса в строке поиска. Ссылка с запросом:
-      <code>?q=ваш+запрос</code>. Индекс пересобирается при деплое из соседних репозиториев ITUniverse.
+      <code>?q=ваш+запрос</code>. Индекс обновляется при сборке; в репозитории лежит снимок для автономного деплоя.
     </p>
   </aside>
 
