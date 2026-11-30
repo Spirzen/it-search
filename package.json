@@ -1,7 +1,7 @@
 {
     "name":  "it-search",
     "version":  "0.1.0",
-    "description":  "Поиск по экосистеме «Вселенная IT» — search.spirzen.ru",
+    "description":  "Поиск по экосистеме «Spirzen» — search.spirzen.ru",
     "license":  "MIT",
     "type":  "module",
     "author":  "Тагиров Тимур Владиславович",
